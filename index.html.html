@@ -1,0 +1,549 @@
+
+<style>
+
+:root{
+  --mb-primary:#003087;
+  --mb-secondary:#0066CC;
+  --mb-page:#F5F6FA;
+  --mb-card:#FFFFFF;
+  --mb-accent:#E8B400;
+  --mb-text:#1A1A2E;
+  --mb-muted:#6B7280;
+  --mb-border:#E2E8F0;
+  --mb-soft-blue:#EAF3FF;
+  --mb-shadow:0 18px 48px rgba(0,48,135,.14);
+}
+html,body{width:100%;min-height:100%;overflow-x:hidden;background:var(--mb-page);color:var(--mb-text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input{font:inherit}
+button{min-height:44px}
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{background:#F5F6FA;display:flex;align-items:center;justify-content:center;padding:24px 16px;min-height:860px}
+.phone{width:390px;background:#fff;border-radius:40px;border:8px solid #1A1A2E;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{background:#1A1A2E;height:32px;display:flex;align-items:center;justify-content:center}
+.notch-pill{background:#000;width:90px;height:20px;border-radius:10px}
+.statusbar{background:#003087;padding:6px 20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.active{display:flex}
+
+.login-bg{flex:1;background:#003087;display:flex;flex-direction:column}
+.login-hero{padding:34px 24px 24px;text-align:center;position:relative;overflow:hidden}
+.login-hero::before{content:"";position:absolute;inset:-80px -80px auto auto;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.login-hero::after{content:"";position:absolute;left:-72px;bottom:-92px;width:190px;height:190px;border-radius:50%;background:rgba(0,102,204,.22);pointer-events:none}
+.mb-logo{width:82px;height:82px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;padding:7px;box-shadow:0 18px 42px rgba(0,0,0,.18);position:relative;z-index:1}
+.mb-logo-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 10px rgba(0,48,135,.16))}
+.login-title{font-size:23px;font-weight:700;color:#fff;margin-bottom:4px;letter-spacing:-.2px;position:relative;z-index:1}
+.login-sub{font-size:13px;color:#DDEBFF;position:relative;z-index:1}
+.login-card{background:#fff;border-radius:24px 24px 0 0;flex:1;padding:24px 20px 20px;display:flex;flex-direction:column}
+.flabel{font-size:12px;color:#6B7280;margin-bottom:6px;display:block}
+.fgroup{margin-bottom:14px}
+.finput{width:100%;background:#F5F6FA;border:1px solid #E2E8F0;border-radius:10px;padding:13px 14px;font-size:15px;color:#1A1A2E;outline:none;font-family:inherit;transition:border-color 0.2s}
+.finput:focus{border-color:#003087;background:#fff}
+.finput.error{border-color:#D92D20;background:#FEF3F2}
+.pass-wrap{position:relative}
+.pass-wrap .finput{padding-right:44px}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#6B7280;font-size:18px;padding:4px}
+.login-btn{width:100%;background:#003087;color:#fff;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:opacity 0.15s}
+.login-btn:active{opacity:0.82}
+.login-btn.loading{opacity:0.65;pointer-events:none}
+.bio-row{display:flex;align-items:center;gap:10px;margin:14px 0}
+.bio-line{flex:1;height:1px;background:#E2E8F0}
+.bio-text{font-size:12px;color:#6B7280}
+.bio-btn{width:100%;background:#F5F6FA;border:1px solid #E2E8F0;border-radius:10px;padding:13px;font-size:14px;color:#003087;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.forgot{text-align:center;font-size:13px;color:#003087;margin-top:14px;cursor:pointer}
+.reg-row{text-align:center;font-size:13px;color:#6B7280;margin-top:8px}
+.reg-row span{color:#003087;cursor:pointer}
+
+.error-banner{background:#FEF3F2;border:0.5px solid #FDA29B;border-radius:10px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;animation:slideIn 0.35s cubic-bezier(0.34,1.3,0.64,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.error-banner i{color:#B42318;font-size:18px;flex-shrink:0;margin-top:1px}
+.error-banner-text{font-size:13px;color:#912018;line-height:1.5}
+.error-banner-text strong{color:#7A271A}
+
+.maint-card{background:#fff;border-radius:24px 24px 0 0;flex:1;padding:0 0 20px;display:flex;flex-direction:column}
+.maint-card-inner{padding:24px 20px;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.maint-icon-big{width:80px;height:80px;background:#FFF8DB;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.maint-icon-big i{font-size:36px;color:#E8B400}
+.maint-heading{font-size:20px;font-weight:500;color:#1A1A2E;margin-bottom:8px}
+.maint-desc{font-size:13px;color:#6B7280;line-height:1.7;margin-bottom:18px}
+.maint-time-pill{background:#FFF8DB;border-radius:20px;padding:7px 16px;font-size:13px;color:#8A6500;display:inline-flex;align-items:center;gap:7px;margin-bottom:24px}
+.maint-cta{width:100%;background:#003087;color:#fff;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.maint-cta:active{opacity:0.82}
+.maint-cta-ghost{width:100%;background:transparent;color:#6B7280;border:1px solid #E2E8F0;border-radius:10px;padding:14px;font-size:14px;cursor:pointer;font-family:inherit}
+.maint-cta-ghost:active{background:#F5F6FA}
+.maint-features{width:100%;background:#F5F6FA;border-radius:12px;padding:14px;margin-bottom:16px;text-align:left}
+.feat-row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.feat-row i{font-size:17px;color:#003087;flex-shrink:0}
+.feat-row span{font-size:13px;color:#1A1A2E;line-height:1.4}
+.feat-divider{height:1px;background:#E2E8F0;margin:2px 0}
+
+.topbar{background:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #E2E8F0;flex-shrink:0}
+.topbar-title{font-size:16px;font-weight:500;color:#1A1A2E;flex:1;text-align:center}
+.back-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#F5F6FA;border:none;cursor:pointer;color:#1A1A2E;font-size:18px}
+.content{flex:1;overflow-y:auto;padding:16px}
+.tab-bar{background:#fff;border-top:1px solid #E2E8F0;display:flex;padding:10px 0 14px;flex-shrink:0}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.tab-item i{font-size:22px;color:#6B7280}
+.tab-item.active i{color:#003087}
+.tab-item span{font-size:10px;color:#6B7280}
+.tab-item.active span{color:#003087}
+.progress-steps{display:flex;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid #E2E8F0;flex-shrink:0}
+.step{display:flex;flex-direction:column;align-items:center;flex:1}
+.step-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.step-dot.done{background:#003087;color:#fff}
+.step-dot.active{background:#003087;color:#fff;box-shadow:0 0 0 3px #DDEBFF}
+.step-dot.idle{background:#F5F6FA;color:#6B7280;border:1px solid #E2E8F0}
+.step-label{font-size:10px;color:#6B7280;margin-top:4px}
+.step-label.active{color:#003087;font-weight:500}
+.step-line{flex:1;height:1px;background:#E2E8F0;margin:0 4px;margin-bottom:14px}
+.step-line.done{background:#003087}
+.maint-bar{background:#FFF8DB;border:0.5px solid #E8B400;border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px}
+.maint-bar i{color:#E8B400;font-size:17px;flex-shrink:0;margin-top:1px}
+.maint-bar p{font-size:13px;color:#8A6500;line-height:1.5}
+.receiver-card{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#EAF3FF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#003087;flex-shrink:0}
+.finput2{width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;font-size:15px;color:#1A1A2E;outline:none;font-family:inherit}
+.amount-big{font-size:22px;font-weight:500;text-align:center}
+.primary-btn{width:100%;background:#003087;color:#fff;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;margin-top:8px}
+.primary-btn.outline{background:transparent;color:#003087;border:1px solid #003087}
+.primary-btn:active{opacity:0.82}
+.divider{height:1px;background:#E2E8F0;margin:10px 0}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:7px 0}
+.slabel{font-size:13px;color:#6B7280}
+.svalue{font-size:13px;font-weight:500;color:#1A1A2E}
+.sbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:500;background:#EAF3FF;color:#003087}
+.note-text{font-size:12px;color:#6B7280;background:#F5F6FA;border-radius:8px;padding:10px 12px;line-height:1.6}
+.receipt-box{background:#F5F6FA;border:1px dashed #E2E8F0;border-radius:10px;padding:14px;margin-bottom:14px}
+.ref-id{font-size:18px;font-weight:500;color:#003087;letter-spacing:2px;text-align:center;font-family:monospace}
+.ref-lbl{font-size:11px;color:#6B7280;text-align:center;margin-top:4px}
+.success-wrap{width:72px;height:72px;background:#ECFDF3;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.success-wrap i{font-size:34px;color:#027A48}
+.qi{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:14px;margin-bottom:10px}
+.qi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.qi-name{font-size:14px;font-weight:500;color:#1A1A2E}
+.qi-meta{font-size:12px;color:#6B7280}
+.qi-amount{font-size:15px;font-weight:500;color:#1A1A2E}
+.qi-actions{display:flex;gap:8px;margin-top:10px}
+.cancel-btn{flex:1;background:transparent;border:0.5px solid #D92D20;color:#D92D20;border-radius:8px;padding:8px;font-size:13px;cursor:pointer;font-family:inherit}
+.detail-btn{flex:1;background:#EAF3FF;border:none;color:#003087;border-radius:8px;padding:8px;font-size:13px;cursor:pointer;font-family:inherit}
+.sec-title{font-size:11px;font-weight:500;color:#6B7280;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.badge-done{background:#ECFDF3;color:#027A48}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:-4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+
+/* MB Bank visual refinement + responsive layer */
+.wrap{position:relative;background:var(--mb-page);gap:28px;min-height:100vh;overflow-x:hidden}
+.phone{width:min(390px,100%);min-height:812px;background:var(--mb-card);box-shadow:var(--mb-shadow)}
+.notch,.notch-pill{background:#101828}
+.statusbar,.login-bg{background:var(--mb-primary)}
+.login-card,.maint-card,.topbar,.tab-bar,.progress-steps,.receiver-card,.qi{background:var(--mb-card)}
+.login-btn,.maint-cta,.primary-btn{background:var(--mb-primary);transition:background .2s ease,transform .16s ease,opacity .16s ease}
+.login-btn:hover,.maint-cta:hover,.primary-btn:hover{background:#00266D}
+.login-btn:active,.maint-cta:active,.primary-btn:active{transform:translateY(1px)}
+.forgot,.reg-row span,.bio-btn,.primary-btn.outline,.detail-btn,.tab-item.active i,.tab-item.active span,.feat-row i,.ref-id{color:var(--mb-secondary)}
+.primary-btn.outline{border:1px solid var(--mb-secondary);background:transparent}
+.primary-btn.outline:hover{background:var(--mb-soft-blue)}
+.sbadge,.detail-btn{background:var(--mb-soft-blue);color:var(--mb-secondary)}
+.maint-time-pill,.maint-bar{background:#FFF8DB;border:1px solid rgba(232,180,0,.45)}
+.maint-icon-big{background:#FFF8DB}
+.maint-icon-big i,.maint-bar i{color:var(--mb-accent)}
+.sec-title{color:var(--mb-primary)}
+.finput,.finput2,.receiver-card,.qi,.maint-features,.receipt-box{border-color:var(--mb-border)}
+.finput:focus,.finput2:focus{border-color:var(--mb-secondary);box-shadow:0 0 0 3px rgba(0,102,204,.10);background:#fff}
+.avatar{background:var(--mb-soft-blue);color:var(--mb-secondary)}
+.success-wrap{background:#ECFDF3}
+.badge-done{background:#ECFDF3;color:#027A48}
+.cancel-btn{min-height:40px}
+.detail-btn{min-height:40px}
+.qr-open-btn{position:absolute;right:24px;top:24px;z-index:20;border:1px solid var(--mb-border);background:var(--mb-card);color:var(--mb-primary);border-radius:999px;padding:0 18px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(15,23,42,.10);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.qr-open-btn:hover{color:var(--mb-secondary);border-color:rgba(0,102,204,.35);background:#F8FBFF}
+.qr-modal{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.48);padding:24px}
+.qr-modal.active{display:flex}
+.qr-card{width:min(360px,100%);background:var(--mb-card);border:1px solid var(--mb-border);border-radius:24px;padding:22px;text-align:center;box-shadow:0 24px 70px rgba(15,23,42,.25);position:relative}
+.qr-close{position:absolute;right:14px;top:14px;width:36px;height:36px;border:1px solid var(--mb-border);border-radius:50%;background:#fff;color:var(--mb-muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qr-close:hover{color:var(--mb-primary);background:var(--mb-page)}
+.qr-title{font-size:18px;font-weight:700;color:var(--mb-primary);margin:8px 36px 10px}
+.qr-box{width:204px;height:204px;margin:12px auto;background:#fff;border:12px solid #fff;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.10);display:flex;align-items:center;justify-content:center}
+.qr-box img{width:180px;height:180px;border-radius:10px;display:block}
+.qr-caption{font-size:13px;color:var(--mb-muted);line-height:1.5;margin-top:6px}
+.mobile-bottom-tabs{display:none}
+
+/* Closer MB Bank app look */
+.phone{background:linear-gradient(180deg,var(--mb-primary) 0 124px,var(--mb-card) 124px 100%)}
+.login-card,.maint-card{box-shadow:0 -18px 45px rgba(0,48,135,.10)}
+.finput,.finput2{border-radius:14px;background:#FAFBFF}
+.login-btn,.maint-cta,.primary-btn{border-radius:14px;box-shadow:0 10px 24px rgba(0,48,135,.20)}
+.bio-btn,.maint-cta-ghost,.back-btn,.cancel-btn,.detail-btn{border-radius:14px}
+.maint-features,.receiver-card,.qi,.receipt-box,.note-text{border-radius:16px}
+.topbar{min-height:60px;background:rgba(255,255,255,.98);backdrop-filter:blur(12px)}
+.topbar-title{font-weight:700;color:var(--mb-primary)}
+.statusbar{background:var(--mb-primary)}
+.mb-logo-small{width:28px;height:28px;border-radius:9px;background:#003087;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900;box-shadow:0 6px 14px rgba(0,48,135,.18)}
+.qr-open-btn::before{content:"MB";width:26px;height:26px;border-radius:8px;background:var(--mb-primary);color:#fff;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-right:2px}
+
+@media (min-width:1024px){
+  .wrap{padding:36px 24px;align-items:center;justify-content:center}
+  .phone{width:390px;border-radius:40px;border:8px solid #101828}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .wrap{padding:20px 14px;align-items:center;justify-content:center}
+  .phone{width:390px;max-width:100%;min-height:820px;border-radius:36px;border:7px solid #101828}
+  .qr-open-btn{right:16px;top:16px;padding:0 14px}
+}
+@media (max-width:767px){
+  html,body{height:100%;overflow-x:hidden}
+  .wrap{padding:0;min-height:100dvh;display:block;background:var(--mb-card)}
+  .phone{width:100%;max-width:none;min-height:100dvh;height:100dvh;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
+  .notch{display:none}
+  .statusbar{padding:8px 18px;font-size:14px}
+  .screen.active{min-height:0;flex:1;overflow:hidden}
+  .login-hero{padding:28px 20px 20px}
+  .login-card,.maint-card-inner{padding:22px 18px 96px}
+  .maint-card{border-radius:24px 24px 0 0;min-height:0;overflow:auto}
+  .content{padding:14px 14px 96px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .topbar{padding:12px 14px;min-height:58px}
+  .progress-steps{padding:10px 8px}
+  .step-dot{width:26px;height:26px;font-size:14px}
+  .step-label{font-size:14px;line-height:1.2;text-align:center;max-width:64px;word-break:break-word}
+  .step-line{margin:0 2px 18px}
+  .login-title{font-size:22px}
+  .mb-logo{width:76px;height:76px;border-radius:24px;margin-bottom:12px}
+  .maint-heading{font-size:20px}
+  .flabel,.bio-text,.forgot,.reg-row,.maint-desc,.maint-time-pill,.feat-row span,.maint-bar p,.slabel,.svalue,.sbadge,.note-text,.qi-name,.qi-meta,.qi-amount,.ref-lbl,.sec-title,.qr-caption{font-size:14px}
+  .finput,.finput2,.login-btn,.bio-btn,.maint-cta,.maint-cta-ghost,.primary-btn{min-height:44px;font-size:15px}
+  .receiver-card{align-items:flex-start}
+  .amount-big{font-size:22px}
+  .qr-open-btn,.qr-modal{display:none!important}
+  .mobile-bottom-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--mb-border);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+  .mobile-tab-btn{flex:1;min-height:52px;border:0;background:transparent;border-radius:14px;color:var(--mb-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;cursor:pointer}
+  .mobile-tab-btn i{font-size:20px}
+  .mobile-tab-btn.active{background:var(--mb-soft-blue);color:var(--mb-secondary);font-weight:700}
+}
+@media (max-width:380px){
+  .progress-steps{padding-left:4px;padding-right:4px}
+  .step-label{font-size:12px;max-width:54px}
+  .receiver-card{gap:8px}
+  .sbadge{padding:3px 7px}
+}
+
+</style>
+
+<div class="wrap">
+<button class="qr-open-btn" onclick="openPhoneQR()">📱 Mở trên điện thoại</button>
+<div class="phone">
+  <div class="notch"><div class="notch-pill"></div></div>
+  <div class="statusbar"><span>9:41</span><span><i class="ti ti-wifi" style="font-size:13px"></i> <i class="ti ti-battery-2" style="font-size:13px"></i></span></div>
+
+  <div class="screen active" id="s-login">
+    <div class="login-bg">
+      <div class="login-hero">
+        <div class="mb-logo" aria-label="MB Bank logo">
+          <svg class="mb-logo-svg" viewBox="0 0 96 96" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="84" height="84" rx="24" fill="#003087"/>
+            <path d="M26 21l3.4 10.1h10.8l-8.8 6.3 3.4 10.1L26 41.2l-8.8 6.3 3.4-10.1-8.8-6.3h10.8L26 21z" fill="#E31E24"/>
+            <text x="52" y="63" text-anchor="middle" font-size="31" font-weight="900" font-family="Arial Black, Inter, Arial, sans-serif" letter-spacing="-3" fill="#FFFFFF">MB</text>
+            <path d="M27 72h42" stroke="#E8B400" stroke-width="4" stroke-linecap="round" opacity=".95"/>
+          </svg>
+        </div>
+        <div class="login-title">MB Bank</div>
+        <div class="login-sub">Chào mừng bạn trở lại</div>
+      </div>
+      <div class="login-card">
+        <div id="err-block"></div>
+        <div class="fgroup">
+          <label class="flabel">Số điện thoại / Tên đăng nhập</label>
+          <input class="finput" id="inp-user" type="text" placeholder="Nhập số điện thoại" value="0912 345 678" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Mật khẩu</label>
+          <div class="pass-wrap">
+            <input class="finput" id="inp-pass" type="password" placeholder="Nhập mật khẩu" value="12345678" />
+            <button class="eye-btn" onclick="togglePass()" aria-label="toggle password"><i class="ti ti-eye" id="eye-ic"></i></button>
+          </div>
+        </div>
+        <button class="login-btn" id="login-btn" onclick="doLogin()">Đăng nhập</button>
+        <div class="bio-row"><div class="bio-line"></div><span class="bio-text">hoặc</span><div class="bio-line"></div></div>
+        <button class="bio-btn"><i class="ti ti-fingerprint" style="font-size:20px"></i> Đăng nhập sinh trắc học</button>
+        <div class="forgot">Quên mật khẩu?</div>
+        <div class="reg-row">Chưa có tài khoản? <span>Đăng ký ngay</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="s-maintenance">
+    <div class="login-bg">
+      <div class="login-hero" style="padding-top:28px;padding-bottom:20px">
+        <div class="mb-logo" aria-label="MB Bank logo">
+          <svg class="mb-logo-svg" viewBox="0 0 96 96" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="84" height="84" rx="24" fill="#003087"/>
+            <path d="M26 21l3.4 10.1h10.8l-8.8 6.3 3.4 10.1L26 41.2l-8.8 6.3 3.4-10.1-8.8-6.3h10.8L26 21z" fill="#E31E24"/>
+            <text x="52" y="63" text-anchor="middle" font-size="31" font-weight="900" font-family="Arial Black, Inter, Arial, sans-serif" letter-spacing="-3" fill="#FFFFFF">MB</text>
+            <path d="M27 72h42" stroke="#E8B400" stroke-width="4" stroke-linecap="round" opacity=".95"/>
+          </svg>
+        </div>
+        <div class="login-title">MB Bank</div>
+        <div class="login-sub">Đang bảo trì hệ thống</div>
+      </div>
+      <div class="maint-card">
+        <div class="maint-card-inner">
+          <div class="maint-icon-big"><i class="ti ti-tools"></i></div>
+          <div class="maint-heading">Hệ thống tạm ngưng</div>
+          <div class="maint-desc">MB đang nâng cấp hệ thống lõi. Bạn chưa thể đăng nhập lúc này — nhưng bạn vẫn có thể <strong>đặt lịch chuyển tiền ngay bây giờ</strong>, MB sẽ tự động thực hiện khi hệ thống mở lại.</div>
+          <div class="maint-time-pill"><i class="ti ti-clock" style="font-size:15px"></i> Dự kiến mở lại: <strong>10:15 hôm nay</strong></div>
+          <div class="maint-features">
+            <div class="feat-row"><i class="ti ti-shield-check"></i><span>Giao dịch được MB ghi nhận & bảo mật</span></div>
+            <div class="feat-divider"></div>
+            <div class="feat-row"><i class="ti ti-clock-bolt"></i><span>Tự động thực hiện khi hệ thống sẵn sàng</span></div>
+            <div class="feat-divider"></div>
+            <div class="feat-row"><i class="ti ti-receipt"></i><span>Nhận mã tham chiếu ngay để gửi cho người nhận</span></div>
+            <div class="feat-divider"></div>
+            <div class="feat-row"><i class="ti ti-x"></i><span>Hủy bất cứ lúc nào trước khi thực hiện</span></div>
+          </div>
+          <button class="maint-cta" onclick="showScreen('s-transfer')"><i class="ti ti-arrows-exchange" style="font-size:18px"></i> Chuyển tiền ngay (xếp hàng)</button>
+          <button class="maint-cta-ghost" onclick="showScreen('s-login')"><i class="ti ti-refresh" style="font-size:16px;vertical-align:-2px"></i> Thử đăng nhập lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="s-transfer">
+    <div class="topbar">
+      <button class="back-btn" onclick="showScreen('s-maintenance')" aria-label="back"><i class="ti ti-arrow-left"></i></button>
+      <span class="topbar-title">Chuyển tiền</span>
+      <div class="mb-logo-small">MB</div>
+    </div>
+    <div class="progress-steps">
+      <div class="step"><div class="step-dot done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="step-label">Người nhận</div></div>
+      <div class="step-line done"></div>
+      <div class="step"><div class="step-dot active">2</div><div class="step-label active">Số tiền</div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-dot idle">3</div><div class="step-label">Xác nhận</div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-dot idle">4</div><div class="step-label">Hoàn tất</div></div>
+    </div>
+    <div class="content">
+      <div class="maint-bar"><i class="ti ti-tools"></i><p><strong>Chế độ bảo trì</strong> — Giao dịch sẽ được xếp hàng và tự động thực hiện lúc 10:15.</p></div>
+      <div class="receiver-card">
+        <div class="avatar">TL</div>
+        <div><div style="font-size:14px;font-weight:500;color:#1A1A2E">Trần Thị Lan</div><div style="font-size:12px;color:#6B7280">MB Bank • ••••7823</div></div>
+        <span class="sbadge" style="margin-left:auto"><i class="ti ti-clock" style="font-size:12px"></i> Xếp hàng</span>
+      </div>
+      <div class="fgroup" style="margin-bottom:14px">
+        <label class="flabel" style="display:block;margin-bottom:6px">Số tiền</label>
+        <input class="finput2 amount-big" type="text" value="2.000.000 ₫" />
+      </div>
+      <div class="fgroup" style="margin-bottom:14px">
+        <label class="flabel" style="display:block;margin-bottom:6px">Nội dung</label>
+        <input class="finput2" type="text" value="Chuyển tiền nhờ mua hàng" />
+      </div>
+      <div class="divider"></div>
+      <div class="srow"><span class="slabel">Phí</span><span class="svalue" style="color:#0E8F67">Miễn phí</span></div>
+      <div class="srow"><span class="slabel">Thực hiện</span><span class="svalue" style="color:#003087;font-size:12px">Tự động sau bảo trì</span></div>
+      <button class="primary-btn" onclick="showScreen('s-confirm')">Tiếp tục <i class="ti ti-arrow-right" style="font-size:14px;vertical-align:-1px"></i></button>
+      <p class="note-text" style="margin-top:12px"><i class="ti ti-shield-check" style="font-size:14px;vertical-align:-2px;margin-right:4px;color:#0E8F67"></i> Giao dịch được MB lưu an toàn. Hủy bất kỳ lúc nào.</p>
+    </div>
+  </div>
+
+  <div class="screen" id="s-confirm">
+    <div class="topbar">
+      <button class="back-btn" onclick="showScreen('s-transfer')" aria-label="back"><i class="ti ti-arrow-left"></i></button>
+      <span class="topbar-title">Xác nhận giao dịch</span>
+      <div class="mb-logo-small">MB</div>
+    </div>
+    <div class="progress-steps">
+      <div class="step"><div class="step-dot done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="step-label">Người nhận</div></div>
+      <div class="step-line done"></div>
+      <div class="step"><div class="step-dot done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="step-label">Số tiền</div></div>
+      <div class="step-line done"></div>
+      <div class="step"><div class="step-dot active">3</div><div class="step-label active">Xác nhận</div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-dot idle">4</div><div class="step-label">Hoàn tất</div></div>
+    </div>
+    <div class="content">
+      <div class="maint-bar"><i class="ti ti-tools"></i><p>Giao dịch sẽ được <strong>xếp hàng chờ</strong> và tự động thực hiện sau bảo trì.</p></div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin-bottom:14px">
+        <div class="srow" style="padding:10px 0"><span class="slabel">Người nhận</span><div style="text-align:right"><div style="font-size:13px;font-weight:500;color:#1A1A2E">Trần Thị Lan</div><div style="font-size:11px;color:#6B7280">MB Bank • ••••7823</div></div></div>
+        <div class="divider" style="margin:2px 0"></div>
+        <div class="srow" style="padding:10px 0"><span class="slabel">Số tiền</span><span class="svalue" style="font-size:18px;color:#003087">2.000.000 ₫</span></div>
+        <div class="divider" style="margin:2px 0"></div>
+        <div class="srow" style="padding:10px 0"><span class="slabel">Nội dung</span><span class="svalue">Chuyển tiền nhờ mua hàng</span></div>
+        <div class="divider" style="margin:2px 0"></div>
+        <div class="srow" style="padding:10px 0"><span class="slabel">Trạng thái</span><span class="sbadge"><i class="ti ti-clock" style="font-size:12px"></i> Xếp hàng chờ</span></div>
+      </div>
+      <button class="primary-btn" onclick="showScreen('s-receipt')">Xác nhận xếp hàng <i class="ti ti-check" style="font-size:14px;vertical-align:-1px"></i></button>
+      <button class="primary-btn outline" style="margin-top:10px" onclick="showScreen('s-transfer')">Quay lại chỉnh sửa</button>
+    </div>
+  </div>
+
+  <div class="screen" id="s-receipt">
+    <div class="topbar">
+      <button class="back-btn" style="visibility:hidden" aria-label="back"><i class="ti ti-arrow-left"></i></button>
+      <span class="topbar-title">Xếp hàng thành công</span>
+      <div class="mb-logo-small">MB</div>
+    </div>
+    <div class="progress-steps">
+      <div class="step"><div class="step-dot done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="step-label">Người nhận</div></div>
+      <div class="step-line done"></div>
+      <div class="step"><div class="step-dot done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="step-label">Số tiền</div></div>
+      <div class="step-line done"></div>
+      <div class="step"><div class="step-dot done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="step-label">Xác nhận</div></div>
+      <div class="step-line done"></div>
+      <div class="step"><div class="step-dot active">4</div><div class="step-label active">Hoàn tất</div></div>
+    </div>
+    <div class="content" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20px">
+      <div class="success-wrap"><i class="ti ti-clock-check"></i></div>
+      <p style="font-size:18px;font-weight:500;color:#1A1A2E;margin-bottom:6px">Giao dịch đã được xếp hàng</p>
+      <p style="font-size:13px;color:#6B7280;margin-bottom:18px;line-height:1.7">MB đã ghi nhận. Giao dịch sẽ tự động<br>thực hiện khi hệ thống mở lại lúc <strong>10:15</strong>.</p>
+      <div class="receipt-box" style="width:100%">
+        <div class="ref-id">MB-2024-Q8471</div>
+        <div class="ref-lbl">Mã tham chiếu (Reference ID)</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;width:100%;margin-bottom:14px;text-align:left">
+        <div class="srow"><span class="slabel">Người nhận</span><span class="svalue">Trần Thị Lan</span></div>
+        <div class="divider" style="margin:4px 0"></div>
+        <div class="srow"><span class="slabel">Số tiền</span><span class="svalue" style="color:#003087">2.000.000 ₫</span></div>
+        <div class="divider" style="margin:4px 0"></div>
+        <div class="srow"><span class="slabel">Xếp hàng lúc</span><span class="svalue">24/05/2026, 09:44</span></div>
+        <div class="divider" style="margin:4px 0"></div>
+        <div class="srow"><span class="slabel">Thực hiện lúc</span><span class="svalue" style="color:#003087">~10:15 hôm nay</span></div>
+      </div>
+      <p class="note-text" style="width:100%;text-align:left;margin-bottom:14px"><i class="ti ti-info-circle" style="font-size:14px;vertical-align:-2px;margin-right:4px;color:#003087"></i>Hiển thị mã <strong>MB-2024-Q8471</strong> cho người nhận như bằng chứng đã ghi nhận.</p>
+      <div style="display:flex;gap:10px;width:100%">
+        <button class="primary-btn outline" style="margin-top:0" onclick="showScreen('s-queue')"><i class="ti ti-list-check" style="font-size:14px;vertical-align:-2px"></i> Hàng chờ</button>
+        <button class="primary-btn" style="margin-top:0"><i class="ti ti-share" style="font-size:14px;vertical-align:-2px"></i> Chia sẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="s-queue">
+    <div class="topbar">
+      <button class="back-btn" onclick="showScreen('s-receipt')" aria-label="back"><i class="ti ti-arrow-left"></i></button>
+      <span class="topbar-title">Trung tâm hàng chờ</span>
+      <div class="mb-logo-small">MB</div>
+    </div>
+    <div class="content">
+      <div style="background:#EAF3FF;border-radius:10px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+        <i class="ti ti-info-circle" style="color:#003087;font-size:18px;flex-shrink:0"></i>
+        <p style="font-size:13px;color:#003087;line-height:1.5">Bảo trì dự kiến xong <strong>10:15</strong>. Giao dịch thực hiện tự động — không cần đăng nhập lại.</p>
+      </div>
+      <div class="sec-title">Đang xếp hàng (2)</div>
+      <div class="qi" id="qi-1">
+        <div class="qi-top">
+          <div><div class="qi-name">Trần Thị Lan</div><div class="qi-meta">MB Bank • Vừa xếp hàng</div></div>
+          <div style="text-align:right"><div class="qi-amount">2.000.000 ₫</div><span class="sbadge" style="font-size:12px"><i class="ti ti-clock" style="font-size:11px"></i> Chờ</span></div>
+        </div>
+        <div style="font-size:12px;color:#6B7280;margin-bottom:8px">Ref: MB-2024-Q8471</div>
+        <div class="qi-actions">
+          <button class="cancel-btn" onclick="cancelQI('qi-1')"><i class="ti ti-x" style="font-size:13px;vertical-align:-1px"></i> Hủy</button>
+          <button class="detail-btn"><i class="ti ti-receipt" style="font-size:13px;vertical-align:-1px"></i> Biên lai</button>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi-top">
+          <div><div class="qi-name">Nguyễn Văn Bình</div><div class="qi-meta">VietinBank • 08:31</div></div>
+          <div style="text-align:right"><div class="qi-amount">500.000 ₫</div><span class="sbadge" style="font-size:12px"><i class="ti ti-clock" style="font-size:11px"></i> Chờ</span></div>
+        </div>
+        <div style="font-size:12px;color:#6B7280;margin-bottom:8px">Ref: MB-2024-Q7209</div>
+        <div class="qi-actions">
+          <button class="cancel-btn"><i class="ti ti-x" style="font-size:13px;vertical-align:-1px"></i> Hủy</button>
+          <button class="detail-btn"><i class="ti ti-receipt" style="font-size:13px;vertical-align:-1px"></i> Biên lai</button>
+        </div>
+      </div>
+      <div class="sec-title" style="margin-top:18px">Đã hoàn tất (1)</div>
+      <div class="qi">
+        <div class="qi-top">
+          <div><div class="qi-name">Lê Thị Hoa</div><div class="qi-meta">Techcombank • 07:15</div></div>
+          <div style="text-align:right"><div class="qi-amount">1.200.000 ₫</div><span class="sbadge badge-done" style="font-size:12px"><i class="ti ti-check" style="font-size:11px"></i> Xong</span></div>
+        </div>
+        <div style="font-size:12px;color:#6B7280">Ref: MB-2024-Q6831</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-tabs" aria-label="Điều hướng nhanh trên mobile">
+    <button class="mobile-tab-btn active" data-target="s-login" onclick="showScreen('s-login')"><i class="ti ti-home"></i><span>Trang chủ</span></button>
+    <button class="mobile-tab-btn" data-target="s-transfer" onclick="showScreen('s-transfer')"><i class="ti ti-arrows-exchange"></i><span>Chuyển tiền</span></button>
+    <button class="mobile-tab-btn" data-target="s-queue" onclick="showScreen('s-queue')"><i class="ti ti-list-check"></i><span>Hàng chờ</span></button>
+  </nav>
+
+</div>
+</div>
+
+<div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title" onclick="closePhoneQR(event)">
+  <div class="qr-card" onclick="event.stopPropagation()">
+    <button class="qr-close" onclick="closePhoneQR()" aria-label="Đóng QR"><i class="ti ti-x"></i></button>
+    <div class="qr-title" id="qr-title">Quét để mở trên điện thoại</div>
+    <div class="qr-box"><img id="phone-qr-img" width="180" height="180" alt="QR code mở trang trên điện thoại" /></div>
+    <div class="qr-caption">Dùng camera điện thoại để quét</div>
+  </div>
+</div>
+
+<script>
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target)target.classList.add('active');
+  updateMobileTabs(id);
+}
+function updateMobileTabs(id){
+  document.querySelectorAll('.mobile-tab-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.target===id);
+  });
+}
+function openPhoneQR(){
+  const modal=document.getElementById('qr-modal');
+  const img=document.getElementById('phone-qr-img');
+  if(img){
+    const currentUrl=window.location.href || document.URL || '';
+    img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(currentUrl);
+  }
+  if(modal)modal.classList.add('active');
+}
+function closePhoneQR(evt){
+  if(evt && evt.target && evt.currentTarget && evt.target!==evt.currentTarget)return;
+  const modal=document.getElementById('qr-modal');
+  if(modal)modal.classList.remove('active');
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closePhoneQR();
+});
+function togglePass(){
+  const f=document.getElementById('inp-pass');
+  const ic=document.getElementById('eye-ic');
+  if(f.type==='password'){f.type='text';ic.className='ti ti-eye-off';}
+  else{f.type='password';ic.className='ti ti-eye';}
+}
+function doLogin(){
+  const btn=document.getElementById('login-btn');
+  const errBlock=document.getElementById('err-block');
+  errBlock.innerHTML='';
+  btn.innerHTML='<span class="spinner"></span> Đang đăng nhập...';
+  btn.classList.add('loading');
+  document.querySelectorAll('.finput').forEach(i=>i.classList.remove('error'));
+  setTimeout(()=>{
+    btn.innerHTML='Đăng nhập';
+    btn.classList.remove('loading');
+    document.querySelectorAll('.finput').forEach(i=>i.classList.add('error'));
+    errBlock.innerHTML=`<div class="error-banner">
+      <i class="ti ti-tools"></i>
+      <div class="error-banner-text">
+        <strong>Không thể đăng nhập — hệ thống đang bảo trì</strong><br>
+        Bạn vẫn có thể chuyển tiền ngay bây giờ. MB sẽ tự động thực hiện khi hệ thống mở lại.
+        <div style="margin-top:10px">
+          <button onclick="showScreen('s-maintenance')" style="background:#003087;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;min-height:40px">Xem tùy chọn bảo trì <i class="ti ti-arrow-right" style="font-size:12px;vertical-align:-1px"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }, 1600);
+}
+function cancelQI(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.style.opacity='0.4';
+  el.style.pointerEvents='none';
+  const b=el.querySelector('.sbadge');
+  if(b){b.style.background='#F5F6FA';b.style.color='#6B7280';b.innerHTML='<i class="ti ti-ban" style="font-size:11px"></i> Đã hủy';}
+  const a=el.querySelector('.qi-actions');
+  if(a)a.innerHTML='<span style="font-size:12px;color:#0E8F67"><i class="ti ti-check" style="font-size:13px;vertical-align:-2px"></i> Hủy thành công</span>';
+}
+</script>
